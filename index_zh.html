@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
+  <!-- Replace the content tag with appropriate information -->
+  <meta name="description" content="DESCRIPTION META TAG">
+  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG"/>
+  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG"/>
+  <meta property="og:url" content="URL OF THE WEBSITE"/>
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
+  <meta property="og:image" content="static/image/your_banner_image.png" />
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+
+
+  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
+  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
+  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Keywords for your paper to be indexed by-->
+  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <title>STITCH</title>
+  <link rel="alternate" hreflang="en" href="index.html" />
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+  rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">
+              STITCH: Simultaneous Thinking and Talking with Chunked Reasoning for Spoken Language Models
+            </h1>
+  
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://d223302.github.io/" target="_blank"><b>Cheng-Han Chiang</b></a><sup>1,2</sup>,
+              </span>
+              <span class="author-block"><b>Xiaofei Wang</b><sup>2</sup>,</span>
+              <span class="author-block"><b>Linjie Li</b><sup>2</sup>,</span>
+              <span class="author-block"><b>Chung-Ching Lin</b><sup>2</sup>,</span>
+              <span class="author-block"><b>Kevin Lin</b><sup>2</sup>,</span>
+              <span class="author-block"><b>Shujie Liu</b><sup>2</sup>,</span>
+              <span class="author-block"><b>Zhendong Wang</b><sup>2</sup>,</span>
+              <span class="author-block"><b>Zhengyuan Yang</b><sup>2</sup>,</span>
+              <span class="author-block"><b>Hung-yi Lee</b><sup>1</sup>,</span>
+              <span class="author-block"><b>Lijuan Wang</b><sup>2</sup></span>
+            </div>
+  
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>National Taiwan University</span><br>
+              <span class="author-block"><sup>2</sup>Microsoft</span>
+            </div>
+  
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- Arxiv PDF link -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+
+  
+                <!-- ArXiv abstract Link -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+            <div class="language-switcher has-text-middle" style="margin-bottom: 1rem;">
+              <a href="index.html" class="button is-big is-dark">English version available</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+<!-- Teaser video-->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video poster="" id="tree" autoplay controls muted loop height="100%">
+        <!-- Your video here -->
+        <source src="static/videos/stitch_r.mp4#t=13"
+        type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered">
+        STITCH‑R 示意圖：語音語言模型如何同時思考並發言。每段語音區塊持續2秒，足以生成下一段語音區塊的text token及speech token，並額外產生部分reasoning token
+      </h2>
+    </div>
+  </div>
+</section>
+<!-- End teaser video -->
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">摘要</h2>
+        <div class="content has-text-justified">
+          <p>
+            Spoken language models （SLMs）能接收語音輸入並產生語音回應。然而，當前的 SLMs 缺乏在回應之前進行安靜內部思考的能力。人類通常會先在腦中進行複雜的推理，才能以清晰、簡潔的方式表達想法。因此，讓 SLM 整合一個內部思考過程是非常有必要的。最簡單的做法就是直接在開始說話前生成完整的思維鏈（CoT）。雖然可行，卻會因推理過程過長而大幅增加回應延遲。為此，我們提出 STITCH，一種將無聲推理區塊與語音回應區塊交替生成的新方法。由於一段語音區塊的播放時間通常長於生成該語音區塊所需的文字token與語音token時間，我們便利用多餘時間來生成下一段無聲 CoT token。當音頻區塊播放給使用者時，模型同時持續生成後續推理標記，真正實現「同時思考與發言」。實驗結果顯示，STITCH 在數學推理資料集上的效能比不生成無聲 CoT 的基線模型平均提升 15%，且延遲與這些基線相當；在非推理資料集上，STITCH 的表現與基線模型相似。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+<!-- ========= STITCH EXPLANATORY SECTION (colored tokens) ========= -->
+<section class="section" id="stitch-explanation">
+  <style>
+    /* Scoped token color styles */
+    #stitch-explanation .token-badge {
+        display:inline-block;
+        padding:0.15rem 0.5rem;
+        border-radius:0.4rem;
+        font-size:0.7rem;
+        font-weight:600;
+        letter-spacing:0.5px;
+        line-height:1;
+        vertical-align:baseline;
+        font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+        text-transform:uppercase;
+        white-space:nowrap;
+    }
+    #stitch-explanation .badge-text   { background:#FFB347; color:#5a3600; }
+    #stitch-explanation .badge-speech { background:#FF6B6B; color:#5a0000; }
+    #stitch-explanation .badge-reason { background:#6FA8FF; color:#002e66; }
+
+    #stitch-explanation .placeholder {
+        background:#f7f9fa;
+        border:1px solid #d9e2e8;
+        padding:0.75rem 1rem;
+        border-radius:6px;
+        font-family:monospace;
+        font-size:0.85rem;
+        overflow-x:auto;
+    }
+    #stitch-explanation .placeholder.scheme-warm {
+        background:#fff6ef;
+        border-color:#ffcf9e;
+    }
+    #stitch-explanation .placeholder.scheme-cool {
+        background:#eef6ff;
+        border-color:#b7dcff;
+    }
+  </style>
+
+  <div class="container is-max-desktop content">
+
+    <h2>背景：語音語言模型（SLMs）</h2>
+    <p>SLMs 能接收語音輸入並產生語音回應。</p>
+    <ol>
+      <li>為了產生語音回應，大多數 SLMs 會生成一些離散的 <strong>語音 token</strong>。這些語音 token 會被語音解碼器轉換為音頻波形。</li>
+      <li>SLM 大多是從文字 LLM 微調而來，而教導那些 LLM 直接生成語音 token 非常困難，因為語音 token 與文字 token 差異很大，而 LLM 對文字 token 更熟悉。</li>
+      <li>為了讓LLM能夠更輕易的產生語音token，一個常見的解決方案是在產生語音token前，先產生一些 <strong>文字 token</strong>。這些文字 token 基本上就先把之後語音token要講的內容，逐字用文字表達。核心概念就是使用文字 token 來引導語音 token。</li>
+      <li>為了支援流式推理，SLM 會以交錯的方式生成文字 token (<span class="token-badge badge-text">Text</span>) 和語音 token (<span class="token-badge badge-speech">Speech</span>) 區塊。也就是說，先生成 <code>$N_{text}$</code> 個文字 token，再生成 <code>$N_{speech}$</code> 個語音 token，然後再生成 <code>$N_{text}$</code> 個文字 token，再生成 <code>$N_{speech}$</code> 個語音 token。輸出的交錯 token 區塊會像這樣：</li>
+    </ol>
+
+    <!-- An image here-->
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <img src="static/images/1.png" alt="no reasoning interleaved text speech token chunks">
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <video poster="" id="tree" autoplay controls muted loop height="100%">
+            <!-- Your video here -->
+            <source src="static/videos/no_reason.mp4"
+            type="video/mp4">
+          </video>
+          <h4 class="subtitle has-text-centered">
+            現有SLM示意動畫：無法生成無聲推理，延遲最低。
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <h2>現有SLM的問題</h2>
+    <p>人類在說話前會先思考，這有助於我們給出更好的說話回應。雖然思考過程可能很複雜，但我們可以將思考過程總結成簡潔易懂的答案。</p>
+    <p>現有SLM在產生語音回應前，不會包含無聲的思考過程。SLM產生的文字token直接對應將要說的內容。</p>
+
+    <h2>直覺解法: 想完再說 (Thinking before Speaking, TBS)</h2>
+    <p>如果我們想要在說話前進行推理，那麼我們只需要在說話前生成一個無聲的文字推理過程。輸出會像這樣：</p>
+
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <img src="static/images/2.png" alt="TBS token chunks">
+          
+        </div>
+      </div>
+    </section>
+    
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <video poster="" id="tree" autoplay controls muted loop height="100%">
+            <!-- Your video here -->
+            <source src="static/videos/tbs.mp4"
+            type="video/mp4">
+          </video>
+          <h4 class="subtitle has-text-centered">
+            TBS示意動畫：在說話前生成無聲推理，但延遲非常高。
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <p>雖然這不是我們主要提出的方法，但我感覺我們是第一個這樣做的人。我沒看到有其他工作在SLM上面加上文字推理。</p>
+    <p>TBS這種方法在推理資料集上表現非常好，但延遲非常高，因為我們需要等待完整的推理過程完成，才能獲得第一個 text-speech token 區塊，以合成語音輸出。</p>
+
+    <h2>我們的解法: STITCH: Simultaneous Thinking and Talking with Chunked Reasoning</h2>
+    <p><strong>核心想法:不要先想再講，我們可以邊想邊講</strong></p>
+    <ol>
+      <li>我們想要在說話前生成推理</li>
+      <li>但我們不想要生成完整的推理，因為延遲會很高</li>
+    </ol>
+
+    <p>&Rightarrow; 我們不要生成完整的思維鏈。我們可以生成一段一段的reasoning區塊，每個區塊大小為 <code>$N_{reason}$</code>，並將這些無聲reasoning區塊與語音回應區塊交錯生成。輸出的區塊會像這樣：</p>
+
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <img src="static/images/3.png" alt="STITCH-R token chunks">
+          
+        </div>
+      </div>
+    </section>
+
+
+    <p>我們稱這種方法為 <strong>STITCH-R</strong> (Simultaneous Thinking and Talking with Chunked Reasoning)。R 代表 reasoning first，我們會有另一種方法叫做 <strong>STITCH-S</strong>，這種方法會先產生語音回應，再產生推理。</p>
+
+    <p>上面的推理看起來很合理，但你可能會懷疑交替無聲和有聲的區塊在輸出中，難道不會讓語音不連貫嗎？換句話說，輸出的語音會不會需要停頓一下，等待無聲reasoning區塊生成？</p>
+
+    <p><strong>答案是不用!!!</strong> 關鍵點在於，要生成2秒的語音輸出，我們需要約26個語音token（以及額外13個文字token來引導這些語音token）。當在A100上使用vLLM運行9B模型時，我們可以在2秒內生成160個token。這意味著“<strong>輸出語音區塊的持續時間</strong>”比“<strong>生成用於合成一個語音區塊的文字和語音token的時間</strong>”要長得多。所以我們有足夠的時間，我們可以利用這些剩餘時間來生成部分推理區塊。</p>
+
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <video poster="" id="tree" autoplay controls muted loop height="100%">
+            <!-- Your video here -->
+            <source src="static/videos/stitch_r.mp4"
+            type="video/mp4">
+          </video>
+          <h4 class="subtitle has-text-centered">
+            STITCH-R示意動畫：邊想邊講，延遲較低。
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <p>一些示例動畫如下。請注意，這裡顯示的速度是理想情況，實際速度取決於硬體。</p>
+
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <video poster="" id="tree" autoplay controls muted loop height="100%">
+            <!-- Your video here -->
+            <source src="static/videos/stitch_r_token_demo.mp4"
+            type="video/mp4">
+          </video>
+          <h4 class="subtitle has-text-centered">
+            Illustration of STITCH-R: A real token example
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <h2>STITCH-S: STITCH with Speaking First</h2>
+    <p>STITCH-R還是需要在產生文字和語音token之前，先產生部分推理區塊，這樣比起原本不產生reasoning 的SLM還要慢。那怎麼辦呢？很直覺得想法就是，那我們就先說點話，，再產生推理。輸出會像這樣：</p>
+
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <img src="static/images/4.png" alt="STITCH-S token chunks">
+          
+        </div>
+      </div>
+    </section>
+
+    <p>在這種情況下，我們需要等待的token數量與原本不產生reasoning的SLM相同。所以延遲與原本不產生reasoning的SLM相同。在示例動畫中，我們可以看到語音是先產生的，然後推理是在語音之後產生的。</p>
+    
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <video poster="" id="tree" autoplay controls muted loop height="100%">
+            <!-- Your video here -->
+            <source src="static/videos/stitch_s.mp4"
+            type="video/mp4">
+          </video>
+          <h4 class="subtitle has-text-centered">
+            STITCH-S示意動畫：先說話，延遲與不產生reasoning的SLM相同。
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <video poster="" id="tree" autoplay controls muted loop height="100%">
+            <!-- Your video here -->
+            <source src="static/videos/stitch_s_token_demo.mp4"
+            type="video/mp4">
+          </video>
+          <h4 class="subtitle has-text-centered">
+            STITCH-S示意動畫：一個實際的token示例
+          </h2>
+        </div>
+      </div>
+    </section>
+
+
+    <h2>實驗</h2>
+    <p>我們在以下資料集上評估STITCH-R和STITCH-S：</p>
+    <ul>
+      <li>數學推理: AddSub, MultiArith, SVAMP, and GSM8K</li>
+      <li>非推理: Llama Questions, Web Questions, TriviaQA, and AlpacaEval</li>
+    </ul>
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <img src="static/images/resoning.png" alt="Performance on math reasoning datasets">
+          <h4 class="subtitle has-text-centered">
+            Accuracy on math reasoning datasets
+          </h4>
+        </div>
+        
+      </div>
+    </section>
+
+    <p>STITCH-R和STITCH-S的表現比不產生reasoning的基線模型要好很多。TBS和STITCH-R/S的表現平均起來差不多。</p>
+
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <img src="static/images/no_reasoning.png" alt="Performance on non-reasoning datasets">
+          <h4 class="subtitle has-text-centered">
+            Accuracy on non-reasoning datasets. AlpacaEval is evaluated by GPT-4o-score.
+          </h4>
+        </div>
+        
+      </div>
+    </section>
+
+    <p>在非推理資料集上，所有模型表現都差不多。這意味著微調一個模型來生成無聲推理，不會對非推理資料集的表現造成傷害。</p>
+
+
+  </div>
+</section>
+<!-- ========= /STITCH EXPLANATORY SECTION ========= -->
+
+
+
+
+<!-- ========= STITCH EXPLANATORY SECTION (colored tokens) ========= -->
+<section class="section" id="Ethical Statement">
+  <style>
+    /* Scoped token color styles */
+    #stitch-explanation .token-badge {
+        display:inline-block;
+        padding:0.15rem 0.5rem;
+        border-radius:0.4rem;
+        font-size:0.7rem;
+        font-weight:600;
+        letter-spacing:0.5px;
+        line-height:1;
+        vertical-align:baseline;
+        font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+        text-transform:uppercase;
+        white-space:nowrap;
+    }
+    #stitch-explanation .badge-text   { background:#FFB347; color:#5a3600; }
+    #stitch-explanation .badge-speech { background:#FF6B6B; color:#5a0000; }
+    #stitch-explanation .badge-reason { background:#6FA8FF; color:#002e66; }
+
+    #stitch-explanation .placeholder {
+        background:#f7f9fa;
+        border:1px solid #d9e2e8;
+        padding:0.75rem 1rem;
+        border-radius:6px;
+        font-family:monospace;
+        font-size:0.85rem;
+        overflow-x:auto;
+    }
+    #stitch-explanation .placeholder.scheme-warm {
+        background:#fff6ef;
+        border-color:#ffcf9e;
+    }
+    #stitch-explanation .placeholder.scheme-cool {
+        background:#eef6ff;
+        border-color:#b7dcff;
+    }
+  </style>
+
+  <div class="container is-max-desktop content">
+
+    <h2>倫理聲明</h2>
+    <p>STITCH是一個純粹的研究項目。目前，我們沒有計劃將STITCH整合到產品中或擴大對公眾的訪問。STITCH可以生成語音，並可用於交互式語音響應系統、聊天機器人等。作為語音語言模型，它可能存在被誤用的潛在風險，包括模仿特定說話者或冒充特定說話者。在我們目前的實現中，STITCH是從GLM-4-Voice微調而來，該模型是基於Apache-2.0許可證發布的。我們的項目遵循許可證，並不違反原始模型的意圖使用。</p>
+    
+
+  </div>
+</section>
+
+
+
+
+
+
+
+<!-- Paper poster -->
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title">論文PDF</h2>
+
+      <iframe  src="static/pdfs/2507.15375v1.pdf" width="100%" height="550">
+          </iframe>
+        
+      </div>
+    </div>
+  </section>
+<!--End paper poster -->
+
+
+<!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@misc{chiang2025stitchsimultaneousthinkingtalking,
+        title={STITCH: Simultaneous Thinking and Talking with Chunked Reasoning for Spoken Language Models}, 
+        author={Cheng-Han Chiang and Xiaofei Wang and Linjie Li and Chung-Ching Lin and Kevin Lin and Shujie Liu and Zhendong Wang and Zhengyuan Yang and Hung-yi Lee and Lijuan Wang},
+        year={2025},
+        eprint={2507.15375},
+        archivePrefix={arXiv},
+        primaryClass={cs.CL},
+        url={https://arxiv.org/abs/2507.15375}, 
+  }</code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Statcounter tracking code -->
+  
+<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+    <!-- End of Statcounter Code -->
+
+  </body>
+  </html>

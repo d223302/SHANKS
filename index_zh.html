@@ -24,8 +24,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
-  <title>STITCH</title>
-  <link rel="alternate" hreflang="en" href="index.html" />
+  <title>SHANKS (シャンクス)</title>
+  <link rel="alternate" hreflang="zh-Hant" href="index_zh.html" />
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
   rel="stylesheet">
@@ -51,6 +51,8 @@
 </head>
 <body>
 
+  
+
 
   <section class="hero">
     <div class="hero-body">
@@ -58,7 +60,7 @@
         <div class="columns is-centered">
           <div class="column has-text-centered">
             <h1 class="title is-1 publication-title">
-              STITCH: Simultaneous Thinking and Talking with Chunked Reasoning for Spoken Language Models
+              SHANKS: Simultaneous Hearing and Thinking for Spoken Language Models
             </h1>
   
             <div class="is-size-5 publication-authors">
@@ -85,7 +87,7 @@
               <div class="publication-links">
                 <!-- Arxiv PDF link -->
                 <span class="link-block">
-                  <a href="https://arxiv.org/" target="_blank"
+                  <a href="https://arxiv.org/pdf/2510.06917" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fas fa-file-pdf"></i>
@@ -97,7 +99,7 @@
   
                 <!-- ArXiv abstract Link -->
                 <span class="link-block">
-                  <a href="https://arxiv.org/abs/" target="_blank"
+                  <a href="https://arxiv.org/abs/2510.06917" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="ai ai-arxiv"></i>
@@ -106,10 +108,10 @@
                   </a>
                 </span>
               </div>
-            </div>
+            </div> 
             <div class="language-switcher has-text-middle" style="margin-bottom: 1rem;">
               <a href="index.html" class="button is-big is-dark">English version available</a>
-            </div>
+          </div>
           </div>
         </div>
       </div>
@@ -122,12 +124,16 @@
     <div class="hero-body">
       <video poster="" id="tree" autoplay controls muted loop height="100%">
         <!-- Your video here -->
-        <source src="static/videos/stitch_r.mp4#t=13"
+        <source src="static/videos/conversation.mp4"
         type="video/mp4">
       </video>
-      <h2 class="subtitle has-text-centered">
-        STITCH‑R 示意圖：語音語言模型如何同時思考並發言。每段語音區塊持續2秒，足以生成下一段語音區塊的text token及speech token，並額外產生部分reasoning token
-      </h2>
+      <h4 class="subtitle has-text-centered">
+        這個動畫顯示了口語語言模型在與使用者對話時，在聽到使用者說話的同時，也在思考。
+        使用者說話的過程用 <span class="token-badge badge-user">紅色</span> 表示，模型思考的過程用 <span class="token-badge badge-thinking">綠色</span> 表示，模型回應的過程用 <span class="token-badge badge-response">橘色</span> 表示。
+        模型思考的過程不會說出來，而是與使用者說話的過程同時發生。
+        當使用者說錯時，模型會打斷使用者，並且說出正確的答案。
+        我們每四秒暫停一次，讓讀者更容易看到模型思考的過程。
+      </h4>
     </div>
   </div>
 </section>
@@ -138,10 +144,10 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3">摘要</h2>
+        <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Spoken language models （SLMs）能接收語音輸入並產生語音回應。然而，當前的 SLMs 缺乏在回應之前進行安靜內部思考的能力。人類通常會先在腦中進行複雜的推理，才能以清晰、簡潔的方式表達想法。因此，讓 SLM 整合一個內部思考過程是非常有必要的。最簡單的做法就是直接在開始說話前生成完整的思維鏈（CoT）。雖然可行，卻會因推理過程過長而大幅增加回應延遲。為此，我們提出 STITCH，一種將無聲推理區塊與語音回應區塊交替生成的新方法。由於一段語音區塊的播放時間通常長於生成該語音區塊所需的文字token與語音token時間，我們便利用多餘時間來生成下一段無聲 CoT token。當音頻區塊播放給使用者時，模型同時持續生成後續推理標記，真正實現「同時思考與發言」。實驗結果顯示，STITCH 在數學推理資料集上的效能比不生成無聲 CoT 的基線模型平均提升 15%，且延遲與這些基線相當；在非推理資料集上，STITCH 的表現與基線模型相似。
+            Current large language models (LLMs) and spoken language models (SLMs) begin thinking and taking actions only after the user has finished their turn. This prevents the model from interacting during the user’s turn and can lead to high response latency while it waits to think. Consequently, thinking after receiving the full input is not suitable for speech-to-speech interaction, where real-time, low-latency exchange is important. We address this by noting that humans naturally “think while listening.” In this paper, we propose SHANKS, a general inference framework that enables SLMs to generate unspoken chain-of-thought reasoning while listening to the user input. SHANKS streams the input speech in fixed-duration chunks and, as soon as a chunk is received, generates unspoken reasoning based on all previous speech and reasoning, while the user continues speaking. SHANKS uses this unspoken reasoning to decide whether to interrupt the user and to make tool calls to complete the task. We demonstrate that SHANKS enhances real-time user–SLM interaction in two scenarios: (1) when the user is presenting a step-by-step solution to a math problem, SHANKS can listen, reason, and interrupt when the user makes a mistake, achieving 37.1% higher interruption accuracy than a baseline that interrupts without thinking; and (2) in a tool-augmented dialogue, SHANKS can complete 56.9% of the tool calls before the user finishes their turn. Overall, SHANKS moves toward models that keep thinking throughout the conversation, not only after a turn ends.
           </p>
         </div>
       </div>
@@ -152,249 +158,128 @@
 
 <!-- ========= STITCH EXPLANATORY SECTION (colored tokens) ========= -->
 <section class="section" id="stitch-explanation">
-  <style>
-    /* Scoped token color styles */
-    #stitch-explanation .token-badge {
-        display:inline-block;
-        padding:0.15rem 0.5rem;
-        border-radius:0.4rem;
-        font-size:0.7rem;
-        font-weight:600;
-        letter-spacing:0.5px;
-        line-height:1;
-        vertical-align:baseline;
-        font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-        text-transform:uppercase;
-        white-space:nowrap;
-    }
-    #stitch-explanation .badge-text   { background:#FFB347; color:#5a3600; }
-    #stitch-explanation .badge-speech { background:#FF6B6B; color:#5a0000; }
-    #stitch-explanation .badge-reason { background:#6FA8FF; color:#002e66; }
-
-    #stitch-explanation .placeholder {
-        background:#f7f9fa;
-        border:1px solid #d9e2e8;
-        padding:0.75rem 1rem;
-        border-radius:6px;
-        font-family:monospace;
-        font-size:0.85rem;
-        overflow-x:auto;
-    }
-    #stitch-explanation .placeholder.scheme-warm {
-        background:#fff6ef;
-        border-color:#ffcf9e;
-    }
-    #stitch-explanation .placeholder.scheme-cool {
-        background:#eef6ff;
-        border-color:#b7dcff;
-    }
-  </style>
+  
 
   <div class="container is-max-desktop content">
 
-    <h2>背景：語音語言模型（SLMs）</h2>
-    <p>SLMs 能接收語音輸入並產生語音回應。</p>
-    <ol>
-      <li>為了產生語音回應，大多數 SLMs 會生成一些離散的 <strong>語音 token</strong>。這些語音 token 會被語音解碼器轉換為音頻波形。</li>
-      <li>SLM 大多是從文字 LLM 微調而來，而教導那些 LLM 直接生成語音 token 非常困難，因為語音 token 與文字 token 差異很大，而 LLM 對文字 token 更熟悉。</li>
-      <li>為了讓LLM能夠更輕易的產生語音token，一個常見的解決方案是在產生語音token前，先產生一些 <strong>文字 token</strong>。這些文字 token 基本上就先把之後語音token要講的內容，逐字用文字表達。核心概念就是使用文字 token 來引導語音 token。</li>
-      <li>為了支援流式推理，SLM 會以交錯的方式生成文字 token (<span class="token-badge badge-text">Text</span>) 和語音 token (<span class="token-badge badge-speech">Speech</span>) 區塊。也就是說，先生成 <code>$N_{text}$</code> 個文字 token，再生成 <code>$N_{speech}$</code> 個語音 token，然後再生成 <code>$N_{text}$</code> 個文字 token，再生成 <code>$N_{speech}$</code> 個語音 token。輸出的交錯 token 區塊會像這樣：</li>
-    </ol>
+    <h2>現在的深度推理大型語言模型的問題</h2>
+    <p>深度推理大型語言模型（RLMs）接收文字輸入並生成文字輸出。然而，深度推理語言模型的<span class="token-badge badge-thinking">思考過程</span>只會在完整<span class="token-badge badge-user">使用者輸入</span>被接收之後才開始。這會導致較長的回應延遲。</p>
 
-    <!-- An image here-->
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <img src="static/images/1.png" alt="no reasoning interleaved text speech token chunks">
-          
-        </div>
-      </div>
-    </section>
+  
 
     <section class="hero teaser">
       <div class="container is-max-desktop">
         <div class="hero-body">
-          <video poster="" id="tree" autoplay controls muted loop height="100%">
-            <!-- Your video here -->
-            <source src="static/videos/no_reason.mp4"
-            type="video/mp4">
-          </video>
+          <img src="static/images/think-then-respond.gif" alt="Think then respond">
           <h4 class="subtitle has-text-centered">
-            現有SLM示意動畫：無法生成無聲推理，延遲最低。
+            目前的模型示意圖：模型只能接收完整的<span class="token-badge badge-user">使用者輸入</span>，進行內部<span class="token-badge badge-thinking">思考</span>，然後生成<span class="token-badge badge-response">回應</span>。
           </h2>
         </div>
       </div>
     </section>
 
-    <h2>現有SLM的問題</h2>
-    <p>人類在說話前會先思考，這有助於我們給出更好的說話回應。雖然思考過程可能很複雜，但我們可以將思考過程總結成簡潔易懂的答案。</p>
-    <p>現有SLM在產生語音回應前，不會包含無聲的思考過程。SLM產生的文字token直接對應將要說的內容。</p>
+   
+    <h2>方法：SHANKS (シャンクス, 香克斯)</h2>
+    <p><strong>重要觀察：人類可以一邊聽一邊思考。我們可以根據剛聽到的內容進行推理，解析資訊，回憶相關知識，並在說話者仍在說話時準備回應。</strong></p>
+    <p>註：香克斯是海賊王中的人物，<s>他可以一邊聽一邊思考，並在說話者仍在說話時準備回應。</s>他跟本研究沒有任何關係。</p>
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <img src="static/images/think_color.png" alt="Thinking while listening is a natural ability of humans, and we want to make SLMs have this ability.">
+        
+      </div>
+    </div>
+    <h3> 方法概述</h3>
+    <p>我們提出了一個通用的推理方法，稱為<strong>SHANKS</strong>(Simultaneous Hearing and Thinking for Spoken Language Models)，用於口語語言模型（SLMs）。</p>
+    <p>SHANKS假設使用者輸入的語音是<strong>流式</strong>傳輸到SLM。我們將使用者輸入的語音每$t_{chunk}$秒切分成一個<span class="token-badge badge-user">使用者語音片段 $S_{i}$</span>。接著，我們將<span class="token-badge badge-user">使用者語音片段 $S_{i}$</span> 傳遞給SLM，SLM會生成一個<span class="token-badge badge-thinking">內部的推理片段 $R_{i}$</span>；在此同時，使用者仍在說話。這樣就實現了邊聽邊想。</p>
+    <p> 當使用者繼續說話時，SLM每$t_{chunk}$秒會接收一個<span class="token-badge badge-user">使用者語音片段 $S_{i}$</span>，並基於所有先前的語音和推理生成<span class="token-badge badge-thinking">內部的推理片段 $R_{i}$</span>。這個過程會持續到使用者完成說完話為止</p>
+    <p>在這個過程中，SLM可以決定是否要<span class="token-badge badge-response">打斷</span>使用者，並且可以<span class="token-badge badge-response">調用工具</span>來完成任務。</p>
 
-    <h2>直覺解法: 想完再說 (Thinking before Speaking, TBS)</h2>
-    <p>如果我們想要在說話前進行推理，那麼我們只需要在說話前生成一個無聲的文字推理過程。輸出會像這樣：</p>
+    
 
     <section class="hero teaser">
       <div class="container is-max-desktop">
         <div class="hero-body">
-          <img src="static/images/2.png" alt="TBS token chunks">
-          
+          <div class="container is-max-desktop">
+            <div class="hero-body">
+              <video poster="" id="tree" autoplay controls muted loop height="100%">
+                <!-- Your video here -->
+                <source src="static/videos/modeling_demo.mp4"
+                type="video/mp4">
+              </video>
+              
+            </div>
+          </div>
+          <h4 class="subtitle has-text-centered">
+            SHANKS的示意圖
+          </h2>
         </div>
       </div>
     </section>
     
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <video poster="" id="tree" autoplay controls muted loop height="100%">
-            <!-- Your video here -->
-            <source src="static/videos/tbs.mp4"
-            type="video/mp4">
-          </video>
-          <h4 class="subtitle has-text-centered">
-            TBS示意動畫：在說話前生成無聲推理，但延遲非常高。
-          </h2>
-        </div>
-      </div>
-    </section>
 
-    <p>雖然這不是我們主要提出的方法，但我感覺我們是第一個這樣做的人。我沒看到有其他工作在SLM上面加上文字推理。</p>
-    <p>TBS這種方法在推理資料集上表現非常好，但延遲非常高，因為我們需要等待完整的推理過程完成，才能獲得第一個 text-speech token 區塊，以合成語音輸出。</p>
+    <h2>SHANKS的應用1：打斷使用者</h2>
+    <p>SHANKS可以有很多不同的應用。在這裡，我們聚焦於一個有趣的場景：我們使用SLM來在使用者說錯的時候打斷使用者。在這個任務中，使用者描述了一個數學問題，並且開始一步一步解決它。我們使用SHANKS來聽取使用者說話，並在說錯的時候打斷使用者。這是一個有實際應用潛力的場景：我們可以預期，未來我們可以使用SLM作為老師與學生互動交流，並在學生說錯的時候打斷他們。</p>
 
-    <h2>我們的解法: STITCH: Simultaneous Thinking and Talking with Chunked Reasoning</h2>
-    <p><strong>核心想法:不要先想再講，我們可以邊想邊講</strong></p>
-    <ol>
-      <li>我們想要在說話前生成推理</li>
-      <li>但我們不想要生成完整的推理，因為延遲會很高</li>
-    </ol>
-
-    <p>&Rightarrow; 我們不要生成完整的思維鏈。我們可以生成一段一段的reasoning區塊，每個區塊大小為 <code>$N_{reason}$</code>，並將這些無聲reasoning區塊與語音回應區塊交錯生成。輸出的區塊會像這樣：</p>
-
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <img src="static/images/3.png" alt="STITCH-R token chunks">
-          
-        </div>
-      </div>
-    </section>
-
-
-    <p>我們稱這種方法為 <strong>STITCH-R</strong> (Simultaneous Thinking and Talking with Chunked Reasoning)。R 代表 reasoning first，我們會有另一種方法叫做 <strong>STITCH-S</strong>，這種方法會先產生語音回應，再產生推理。</p>
-
-    <p>上面的推理看起來很合理，但你可能會懷疑交替無聲和有聲的區塊在輸出中，難道不會讓語音不連貫嗎？換句話說，輸出的語音會不會需要停頓一下，等待無聲reasoning區塊生成？</p>
-
-    <p><strong>答案是不用!!!</strong> 關鍵點在於，要生成2秒的語音輸出，我們需要約26個語音token（以及額外13個文字token來引導這些語音token）。當在A100上使用vLLM運行9B模型時，我們可以在2秒內生成160個token。這意味著“<strong>輸出語音區塊的持續時間</strong>”比“<strong>生成用於合成一個語音區塊的文字和語音token的時間</strong>”要長得多。所以我們有足夠的時間，我們可以利用這些剩餘時間來生成部分推理區塊。</p>
-
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <video poster="" id="tree" autoplay controls muted loop height="100%">
-            <!-- Your video here -->
-            <source src="static/videos/stitch_r.mp4"
-            type="video/mp4">
-          </video>
-          <h4 class="subtitle has-text-centered">
-            STITCH-R示意動畫：邊想邊講，延遲較低。
-          </h2>
-        </div>
-      </div>
-    </section>
-
-    <p>一些示例動畫如下。請注意，這裡顯示的速度是理想情況，實際速度取決於硬體。</p>
-
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <video poster="" id="tree" autoplay controls muted loop height="100%">
-            <!-- Your video here -->
-            <source src="static/videos/stitch_r_token_demo.mp4"
-            type="video/mp4">
-          </video>
-          <h4 class="subtitle has-text-centered">
-            Illustration of STITCH-R: A real token example
-          </h2>
-        </div>
-      </div>
-    </section>
-
-    <h2>STITCH-S: STITCH with Speaking First</h2>
-    <p>STITCH-R還是需要在產生文字和語音token之前，先產生部分推理區塊，這樣比起原本不產生reasoning 的SLM還要慢。那怎麼辦呢？很直覺得想法就是，那我們就先說點話，，再產生推理。輸出會像這樣：</p>
-
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <img src="static/images/4.png" alt="STITCH-S token chunks">
-          
-        </div>
-      </div>
-    </section>
-
-    <p>在這種情況下，我們需要等待的token數量與原本不產生reasoning的SLM相同。所以延遲與原本不產生reasoning的SLM相同。在示例動畫中，我們可以看到語音是先產生的，然後推理是在語音之後產生的。</p>
+    <p>在下面的範例圖中，我們可以看到，當使用者還在描述問題時，模型已經開始思考問題並計算中間變數。當使用者說完問題時，模型已經在腦海中有了答案。當使用者繼續解決問題時，模型繼續聆聽，並在使用者說錯的時候打斷使用者。</p>
     
+    <p>我們發現，SHANKS可以比沒有思考的基線高出37.1%的打斷準確率。當使用者正確時，SHANKS的打斷率也比基線低很多，當使用者說錯時，SHANKS的打斷率也比基線高很多。這表明，邊聽邊想確實可以改善SLM的打斷行為。</p>
+
     <section class="hero teaser">
       <div class="container is-max-desktop">
         <div class="hero-body">
-          <video poster="" id="tree" autoplay controls muted loop height="100%">
-            <!-- Your video here -->
-            <source src="static/videos/stitch_s.mp4"
-            type="video/mp4">
-          </video>
+          <div class="container is-max-desktop">
+            <div class="hero-body">
+              <img src="static/images/example1.png" alt="Example of interrupting the user">
+              
+            </div>
+          </div>
+          <h4 class=" has-text-centered">
+            打斷使用者的範例。
+            <span class="token-badge badge-user">紅色</span> 的區塊是使用者描述數學問題並嘗試一步一步解決的轉錄。
+            <span class="token-badge badge-thinking">綠色</span> 的區塊是SHANKS生成的思考片段，<span class="token-badge badge-response">橘色</span> 的區塊是SHANKS生成的打斷回應。
+            對於每個時間段從 $nt_{\rm chunk}$ 到 $(n+1)t_{\rm chunk}$，思考片段和打斷回應會依序發生，而使用者語音片段會與其他區塊同時發生。
+        </div>
+      </div>
+    </section>
+
+    <h2>SHANKS的應用2：工具增強的對話</h2>
+    <p>在另一個應用中，我們聚焦於一個工具增強的對話場景。在這個場景中，使用者描述了他們旅行計劃，而模型需要調用工具（例如 Booking.com 的航班搜索或租車信息API）來完成任務。再現存的模型中，模型需要等待使用者完整輸入後才會調用工具。然而，這可能會很慢，損害互動的時實性。SHANKS可以被用於tool-augmented的對話中，在模型說話的同時生成工具調用。這是一個重要的場景，因為我們可以預期，未來我們可以使用SLM作為客服代理，並使用工具完成使用者的請求。SHANKS可以大大減少回應延遲，並改善使用者體驗。</p>
+
+    <p>在下面的範例中，我們可以看到，當使用者還在說話時，一些API調用，包括搜索機場信息和租車信息，已經可以被調用，因為所有關於API的信息都已經被使用者指定。在所有六個API調用中，有四個可以在使用者完成說話之前被調用。</p>
+
+    <p>在ComplexFuncBench上，我們發現，SHANKS可以在使用者完成說話之前完成56.9%的工具調用。</p>
+
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <div class="container is-max-desktop">
+            <div class="hero-body">
+              <img src="static/images/example2.png" alt="Example of tool-augmented dialogue">
+              
+            </div>
+          </div>
           <h4 class="subtitle has-text-centered">
-            STITCH-S示意動畫：先說話，延遲與不產生reasoning的SLM相同。
+            一個ComplexFuncBench的範例。圖中顯示了<span class="token-badge badge-user">使用者的問題描述</span> (紅色)，包括<span class="token-badge badge-thinking">SHANKS的思考過程</span> (綠色)和SHANKS的<span class="token-badge badge-response">最終回應</span> (橘色)。
+            對於每個時間段從 $nt_{\rm chunk}$ 到 $(n+1)t_{\rm chunk}$，<span class="token-badge badge-thinking">綠色</span> (SLM思考片段)，<span class="token-badge badge-response">藍色</span> (API調用回應)，和<span class="token-badge badge-response">橘色</span> (輸出回應) 會依序發生，而<span class="token-badge badge-user">使用者語音片段</span> (紅色) 會與其他區塊同時發生。
+            $t=T$ 表示使用者說話結束的時間。
           </h2>
         </div>
       </div>
     </section>
 
-    <section class="hero teaser">
+    <h2>相關工作：STITCH (史迪奇): 邊說話邊思考</h2>
+    <p>SHANKS讓SLM邊聽邊想。在先前的研究中，我們提出了STITCH，一個讓SLM邊說話邊想的推理方法。STITCH是一個通用的推理方法，可以用於許多不同的場景。查看STITCH的詳細資訊：<a href="https://d223302.github.io/STITCH/" target="_blank">STITCH</a>.</p>
+    <div class="hero-body">
       <div class="container is-max-desktop">
         <div class="hero-body">
-          <video poster="" id="tree" autoplay controls muted loop height="100%">
-            <!-- Your video here -->
-            <source src="static/videos/stitch_s_token_demo.mp4"
-            type="video/mp4">
-          </video>
-          <h4 class="subtitle has-text-centered">
-            STITCH-S示意動畫：一個實際的token示例
-          </h2>
+          <img src="static/images/stitch.png" alt="Illustration of STITCH">
+          
         </div>
       </div>
-    </section>
-
-
-    <h2>實驗</h2>
-    <p>我們在以下資料集上評估STITCH-R和STITCH-S：</p>
-    <ul>
-      <li>數學推理: AddSub, MultiArith, SVAMP, and GSM8K</li>
-      <li>非推理: Llama Questions, Web Questions, TriviaQA, and AlpacaEval</li>
-    </ul>
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <img src="static/images/resoning.png" alt="Performance on math reasoning datasets">
-          <h4 class="subtitle has-text-centered">
-            Accuracy on math reasoning datasets
-          </h4>
-        </div>
-        
-      </div>
-    </section>
-
-    <p>STITCH-R和STITCH-S的表現比不產生reasoning的基線模型要好很多。TBS和STITCH-R/S的表現平均起來差不多。</p>
-
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <img src="static/images/no_reasoning.png" alt="Performance on non-reasoning datasets">
-          <h4 class="subtitle has-text-centered">
-            Accuracy on non-reasoning datasets. AlpacaEval is evaluated by GPT-4o-score.
-          </h4>
-        </div>
-        
-      </div>
-    </section>
-
-    <p>在非推理資料集上，所有模型表現都差不多。這意味著微調一個模型來生成無聲推理，不會對非推理資料集的表現造成傷害。</p>
+      <h4 class="subtitle has-text-centered">
+        STITCH是一個讓SLM邊說話邊想的推理方法
+      </h2>
+    </div>
 
 
   </div>
@@ -421,9 +306,9 @@
         text-transform:uppercase;
         white-space:nowrap;
     }
-    #stitch-explanation .badge-text   { background:#FFB347; color:#5a3600; }
-    #stitch-explanation .badge-speech { background:#FF6B6B; color:#5a0000; }
-    #stitch-explanation .badge-reason { background:#6FA8FF; color:#002e66; }
+    #stitch-explanation .badge-response { background:#FFE6CC; color:#D79B00; }
+    #stitch-explanation .badge-user     { background:#F8CECC; color:#B85450; }
+    #stitch-explanation .badge-thinking { background:#D5E8D4; color:#82B366; }
 
     #stitch-explanation .placeholder {
         background:#f7f9fa;
@@ -446,14 +331,50 @@
 
   <div class="container is-max-desktop content">
 
-    <h2>倫理聲明</h2>
-    <p>STITCH是一個純粹的研究項目。目前，我們沒有計劃將STITCH整合到產品中或擴大對公眾的訪問。STITCH可以生成語音，並可用於交互式語音響應系統、聊天機器人等。作為語音語言模型，它可能存在被誤用的潛在風險，包括模仿特定說話者或冒充特定說話者。在我們目前的實現中，STITCH是從GLM-4-Voice微調而來，該模型是基於Apache-2.0許可證發布的。我們的項目遵循許可證，並不違反原始模型的意圖使用。</p>
+    <h2>Ethical Statement</h2>
+    <p>SHANKS is purely a research project. Currently, we have no plans to incorporate SHANKS into a product or expand access to the public. SHANKS can generate speech and can be used for interactive voice response systems, chatbots, and so on. As a spoken language model, it may carry potential risks in the misuse of the model, including spoofing voice identification or impersonating a specific speaker. In our current implementation, SHANKS is fine-tuned from Qwen-2.5-Omni, which is released under the Apache-2.0 license. Our project follows the license and does not violate the intended use of the original model.</p>
     
 
   </div>
 </section>
 
+<style>
+    /* Scoped token color styles */
+    #stitch-explanation .token-badge {
+        display:inline-block;
+        padding:0.15rem 0.5rem;
+        border-radius:0.4rem;
+        font-size:0.85rem;
+        font-weight:200;
+        letter-spacing:0.5px;
+        line-height:1;
+        vertical-align:baseline;
+        font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+        text-transform:uppercase;
+        white-space:nowrap;
+    }
+    #stitch-explanation .badge-response { background:#FFE6CC; color:#D79B00; }
+    #stitch-explanation .badge-user     { background:#F8CECC; color:#B85450; }
+    #stitch-explanation .badge-thinking { background:#D5E8D4; color:#82B366; }
 
+    #stitch-explanation .placeholder {
+        background:#f7f9fa;
+        border:1px solid #d9e2e8;
+        padding:0.75rem 1rem;
+        border-radius:6px;
+        font-family:monospace;
+        font-size:0.85rem;
+        overflow-x:auto;
+    }
+    #stitch-explanation .placeholder.scheme-warm {
+        background:#fff6ef;
+        border-color:#ffcf9e;
+    }
+    #stitch-explanation .placeholder.scheme-cool {
+        background:#eef6ff;
+        border-color:#b7dcff;
+    }
+  </style>
 
 
 
@@ -463,9 +384,9 @@
 <section class="hero is-small is-light">
   <div class="hero-body">
     <div class="container">
-      <h2 class="title">論文PDF</h2>
+      <h2 class="title">Paper PDF</h2>
 
-      <iframe  src="static/pdfs/2507.15375v1.pdf" width="100%" height="550">
+      <iframe  src="static/pdfs/2510.06917v1.pdf" width="100%" height="550">
           </iframe>
         
       </div>
@@ -478,14 +399,14 @@
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <h2 class="title">BibTeX</h2>
-      <pre><code>@misc{chiang2025stitchsimultaneousthinkingtalking,
-        title={STITCH: Simultaneous Thinking and Talking with Chunked Reasoning for Spoken Language Models}, 
+      <pre><code>@misc{chiang2025shankssimultaneoushearingthinking,
+        title={SHANKS: Simultaneous Hearing and Thinking for Spoken Language Models}, 
         author={Cheng-Han Chiang and Xiaofei Wang and Linjie Li and Chung-Ching Lin and Kevin Lin and Shujie Liu and Zhendong Wang and Zhengyuan Yang and Hung-yi Lee and Lijuan Wang},
         year={2025},
-        eprint={2507.15375},
+        eprint={2510.06917},
         archivePrefix={arXiv},
         primaryClass={cs.CL},
-        url={https://arxiv.org/abs/2507.15375}, 
+        url={https://arxiv.org/abs/2510.06917}, 
   }</code></pre>
     </div>
 </section>
